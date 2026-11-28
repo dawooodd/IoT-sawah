@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iot-sawah-analytics"
+version = "1.0.0"
+description = "Smart Agriculture IoT Sawah: telemetry analytics, anomaly detection & irrigation advisor"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pandas>=2.0", "streamlit>=1.31"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
